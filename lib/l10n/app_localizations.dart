@@ -391,6 +391,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to Cart'**
   String get addToCart;
+
+  /// No description provided for @savedCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Cards'**
+  String get savedCards;
+
+  /// No description provided for @cardExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String cardExpires(String date);
+
+  /// No description provided for @addNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Card'**
+  String get addNewCard;
+
+  /// No description provided for @addingCardsDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding cards disabled in demo mode'**
+  String get addingCardsDisabled;
+
+  /// No description provided for @digitalWalletsAndOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Wallets & Others'**
+  String get digitalWalletsAndOthers;
+
+  /// No description provided for @applePay.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Pay'**
+  String get applePay;
+
+  /// No description provided for @googlePay.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Pay'**
+  String get googlePay;
+
+  /// No description provided for @cashOnDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on Delivery'**
+  String get cashOnDelivery;
+
+  /// No description provided for @cashOnDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you receive your order'**
+  String get cashOnDeliverySubtitle;
 }
 
 class _AppLocalizationsDelegate

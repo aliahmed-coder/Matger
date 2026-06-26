@@ -157,4 +157,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addToCart => 'Add to Cart';
+
+  @override
+  String get savedCards => 'Saved Cards';
+
+  @override
+  String cardExpires(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String get addNewCard => 'Add New Card';
+
+  @override
+  String get addingCardsDisabled => 'Adding cards disabled in demo mode';
+
+  @override
+  String get digitalWalletsAndOthers => 'Digital Wallets & Others';
+
+  @override
+  String get applePay => 'Apple Pay';
+
+  @override
+  String get googlePay => 'Google Pay';
+
+  @override
+  String get cashOnDelivery => 'Cash on Delivery';
+
+  @override
+  String get cashOnDeliverySubtitle => 'Pay when you receive your order';
 }

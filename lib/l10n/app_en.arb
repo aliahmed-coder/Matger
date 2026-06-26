@@ -48,5 +48,21 @@
         "selectSize": "Select Size",
           "description": "Description",
           "dummyDescription": "This is a premium quality product designed for maximum comfort and durability. Perfect for everyday use. Made with high-grade materials to ensure it lasts a lifetime.",
-          "addToCart": "Add to Cart"
+          "addToCart": "Add to Cart",
+          "savedCards": "Saved Cards",
+            "cardExpires": "Expires {date}",
+            "@cardExpires": {
+              "placeholders": {
+                "date": {
+                  "type": "String"
+                }
+              }
+            },
+            "addNewCard": "Add New Card",
+            "addingCardsDisabled": "Adding cards disabled in demo mode",
+            "digitalWalletsAndOthers": "Digital Wallets & Others",
+            "applePay": "Apple Pay",
+            "googlePay": "Google Pay",
+            "cashOnDelivery": "Cash on Delivery",
+            "cashOnDeliverySubtitle": "Pay when you receive your order"
 }

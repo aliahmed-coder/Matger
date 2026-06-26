@@ -159,4 +159,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addToCart => 'إضافة إلى العربة';
+
+  @override
+  String get savedCards => 'البطاقات المحفوظة';
+
+  @override
+  String cardExpires(String date) {
+    return 'تنتهي صلاحيتها في $date';
+  }
+
+  @override
+  String get addNewCard => 'إضافة بطاقة جديدة';
+
+  @override
+  String get addingCardsDisabled => 'إضافة البطاقات معطلة في الوضع التجريبي';
+
+  @override
+  String get digitalWalletsAndOthers => 'المحافظ الرقمية وغيرها';
+
+  @override
+  String get applePay => 'آبل باي';
+
+  @override
+  String get googlePay => 'جوجل باي';
+
+  @override
+  String get cashOnDelivery => 'الدفع عند الاستلام';
+
+  @override
+  String get cashOnDeliverySubtitle => 'الدفع عند استلام طلبك';
 }

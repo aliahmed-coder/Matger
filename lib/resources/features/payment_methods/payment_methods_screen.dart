@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../l10n/app_localizations.dart'; // Ensure this matches your l10n file path
 
 class PaymentMethodsScreen extends StatefulWidget {
   const PaymentMethodsScreen({super.key});
@@ -16,17 +17,18 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!; // Access localization definitions
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text(
-          'Payment Methods',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          l10n.paymentMethods,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         elevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor: colorScheme.onBackground,
+        foregroundColor: colorScheme.onSurface,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new, size: 20),
           onPressed: () => context.pop(),
@@ -39,7 +41,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
           children: [
             // --- SAVED CARDS SECTION ---
             Text(
-              'Saved Cards',
+              l10n.savedCards,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.grey.shade700,
@@ -50,7 +52,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               context: context,
               id: 'visa_4242',
               title: '•••• •••• •••• 4242',
-              subtitle: 'Expires 12/28',
+              subtitle: l10n.cardExpires('12/28'),
               icon: Icons.credit_card_rounded,
               iconColor: const Color(0xFF1A1F71), // Visa Blue
               isSelected: _selectedMethod == 'visa_4242',
@@ -61,13 +63,12 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
             // Add New Card Button
             OutlinedButton.icon(
               onPressed: () {
-                // Future functionality: Open "Add Card" Bottom Sheet
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Adding cards disabled in demo mode')),
+                  SnackBar(content: Text(l10n.addingCardsDisabled)),
                 );
               },
               icon: const Icon(Icons.add_circle_outline, size: 20),
-              label: const Text('Add New Card', style: TextStyle(fontWeight: FontWeight.w600)),
+              label: Text(l10n.addNewCard, style: const TextStyle(fontWeight: FontWeight.w600)),
               style: OutlinedButton.styleFrom(
                 foregroundColor: colorScheme.primary,
                 side: BorderSide(color: colorScheme.primary.withOpacity(0.3), width: 1.5),
@@ -81,7 +82,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
 
             // --- DIGITAL WALLETS SECTION ---
             Text(
-              'Digital Wallets & Others',
+              l10n.digitalWalletsAndOthers,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.grey.shade700,
@@ -93,7 +94,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
             _buildPaymentOption(
               context: context,
               id: 'apple_pay',
-              title: 'Apple Pay',
+              title: l10n.applePay,
               icon: Icons.apple,
               iconColor: Colors.black,
               isSelected: _selectedMethod == 'apple_pay',
@@ -105,8 +106,8 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
             _buildPaymentOption(
               context: context,
               id: 'google_pay',
-              title: 'Google Pay',
-              icon: Icons.wallet, // Built-in icon similar to GPay wallet
+              title: l10n.googlePay,
+              icon: Icons.wallet,
               iconColor: const Color(0xFF4285F4), // Google Blue
               isSelected: _selectedMethod == 'google_pay',
               onTap: () => setState(() => _selectedMethod = 'google_pay'),
@@ -117,8 +118,8 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
             _buildPaymentOption(
               context: context,
               id: 'cod',
-              title: 'Cash on Delivery',
-              subtitle: 'Pay when you receive your order',
+              title: l10n.cashOnDelivery,
+              subtitle: l10n.cashOnDeliverySubtitle,
               icon: Icons.local_shipping_outlined,
               iconColor: Colors.green.shade600,
               isSelected: _selectedMethod == 'cod',

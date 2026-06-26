@@ -48,5 +48,21 @@
         "selectSize": "اختر المقاس",
           "description": "الوصف",
           "dummyDescription": "هذا المنتج مصنوع بجودة ممتازة ومصمم خصيصاً لتوفير أقصى درجات الراحة والمتانة اليومية. تم تصنيعه باستخدام مواد عالية الكفاءة لتضمن بقائه طويلاً.",
-          "addToCart": "إضافة إلى العربة"
+          "addToCart": "إضافة إلى العربة",
+          "savedCards": "البطاقات المحفوظة",
+            "cardExpires": "تنتهي صلاحيتها في {date}",
+            "@cardExpires": {
+              "placeholders": {
+                "date": {
+                  "type": "String"
+                }
+              }
+            },
+            "addNewCard": "إضافة بطاقة جديدة",
+            "addingCardsDisabled": "إضافة البطاقات معطلة في الوضع التجريبي",
+            "digitalWalletsAndOthers": "المحافظ الرقمية وغيرها",
+            "applePay": "آبل باي",
+            "googlePay": "جوجل باي",
+            "cashOnDelivery": "الدفع عند الاستلام",
+            "cashOnDeliverySubtitle": "الدفع عند استلام طلبك"
 }
