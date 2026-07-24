@@ -1,6 +1,5 @@
 // lib/resources/core/api/network/api_client.dart
 import 'package:dio/dio.dart';
-import 'dart:io';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiClient {
@@ -116,10 +115,10 @@ class ApiClient {
   }
 
   String _getBaseUrl() {
-    if (Platform.isAndroid) {
-      return 'http://10.0.2.2:5179/api/';
-    }
-    return 'http://localhost:5179/api/';
+    const override = String.fromEnvironment('API_BASE_URL');
+    if (override.isNotEmpty) return override;
+
+    return 'https://matger-api-qoc1.onrender.com/api/';
   }
 
   // --- Methods ---
