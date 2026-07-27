@@ -4,6 +4,7 @@ import 'package:e_commerce/resources/core/theme/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../core/providers/auth_provider.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -51,6 +52,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Widget _buildSubmitButton(bool isLoading) {
+    final l10n = AppLocalizations.of(context);
     return ElevatedButton(
       onPressed: isLoading ? null : _submitForm,
       style: ElevatedButton.styleFrom(
@@ -66,18 +68,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
       )
           : Text(
-        _isSignUp ? 'Create Account' : 'Sign In',
+        _isSignUp ? (l10n?.createAccount ?? 'Create Account') : (l10n?.signIn ?? 'Sign In'),
         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
       ),
     );
   }
 
   Widget _buildToggleAuthModeText() {
+    final l10n = AppLocalizations.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          _isSignUp ? 'Already have an account? ' : "Don't have an account? ",
+          _isSignUp ? (l10n?.alreadyHaveAccount ?? 'Already have an account? ') : (l10n?.noAccountYet ?? "Don't have an account? "),
           style: const TextStyle(color: Colors.grey),
         ),
         TextButton(
@@ -92,7 +95,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            _isSignUp ? 'Sign In' : 'Create Account',
+            _isSignUp ? (l10n?.signIn ?? 'Sign In') : (l10n?.createAccount ?? 'Create Account'),
             style: TextStyle(
               color: _isSignUp ? AppColors.success : AppColors.primaryLight,
               fontWeight: FontWeight.bold,
@@ -105,6 +108,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final authState = ref.watch(authProvider);
     final isLoading = authState.isLoading;
 
@@ -117,7 +121,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(_isSignUp ? 'Account created successfully!' : 'Welcome back!'),
+            content: Text(_isSignUp ? (l10n?.accountCreated ?? 'Account created') : (l10n?.welcomeBack ?? 'Welcome back')),
             backgroundColor: AppColors.success,
           ),
         );
@@ -149,7 +153,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   children: [
                     const SizedBox(height: 32),
                     Text(
-                      _isSignUp ? 'Create your account' : 'Sign in to your account',
+                      _isSignUp ? (l10n?.createYourAccount ?? 'Create your account') : (l10n?.signInToAccount ?? 'Sign in to your account'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 24,
@@ -170,19 +174,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Full Name', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                              Text(l10n?.authFullName ?? 'Full Name', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                               const SizedBox(height: 8),
                               TextFormField(
                                 controller: _nameController,
                                 enabled: !isLoading,
                                 autovalidateMode: AutovalidateMode.onUserInteraction,
                                 decoration: InputDecoration(
-                                  hintText: 'Enter your full name',
+                                  hintText: l10n?.authFullNameHint ?? 'Enter your full name',
                                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
                                 validator: (value) {
                                   if (_isSignUp && (value == null || value.trim().isEmpty)) {
-                                    return 'Please enter your name';
+                                    return l10n?.authEnterName ?? 'Enter your name';
                                   }
                                   return null;
                                 },
@@ -194,7 +198,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
 
                     // Email Field
-                    const Text('Email Address', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text(l10n?.authEmail ?? 'Email Address', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     const SizedBox(height: 8),
                     TextFormField(
                       controller: _emailController,
@@ -202,19 +206,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       keyboardType: TextInputType.emailAddress,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: InputDecoration(
-                        hintText: 'Enter your email address',
+                        hintText: l10n?.authEmailHint ?? 'Enter your email address',
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       validator: (value) {
-                        if (value == null || value.trim().isEmpty) return 'Please enter your email';
-                        if (!value.contains('@') || !value.contains('.')) return 'Please enter a valid email';
+                        if (value == null || value.trim().isEmpty) return l10n?.authEnterEmail ?? 'Enter your email';
+                        if (!value.contains('@') || !value.contains('.')) return l10n?.authEnterValidEmail ?? 'Enter a valid email';
                         return null;
                       },
                     ),
                     const SizedBox(height: 24),
 
                     // Password Field
-                    const Text('Password', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text(l10n?.authPassword ?? 'Password', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     const SizedBox(height: 8),
                     TextFormField(
                       controller: _passwordController,
@@ -222,7 +226,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       obscureText: _isObscure,
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       decoration: InputDecoration(
-                        hintText: 'Enter your password',
+                        hintText: l10n?.authPasswordHint ?? 'Enter your password',
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                         suffixIcon: IconButton(
                           icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility),
@@ -230,18 +234,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty) return 'Please enter your password';
+                        if (value == null || value.isEmpty) return l10n?.authPasswordRequired ?? 'Enter your password';
 
                         // --- NEW: Strict frontend validation mirroring the backend rules ---
                         if (_isSignUp) {
                           if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
+                            return l10n?.authPasswordTooShort ?? 'Password must be at least 8 characters';
                           }
                           if (!value.contains(RegExp(r'[A-Z]'))) {
-                            return 'Must contain at least one uppercase letter (A-Z)';
+                            return l10n?.authPasswordNeedsUpper ?? 'Add at least one uppercase letter';
                           }
                           if (!value.contains(RegExp(r'[a-z]'))) {
-                            return 'Must contain at least one lowercase letter (a-z)';
+                            return l10n?.authPasswordNeedsLower ?? 'Add at least one lowercase letter';
                           }
                         }
 
@@ -259,7 +263,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const SizedBox(height: 24),
-                            const Text('Confirm Password', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                            Text(l10n?.authConfirmPassword ?? 'Confirm Password', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                             const SizedBox(height: 8),
                             TextFormField(
                               controller: _confirmPasswordController,
@@ -267,7 +271,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               obscureText: _isConfirmObscure,
                               autovalidateMode: AutovalidateMode.onUserInteraction,
                               decoration: InputDecoration(
-                                hintText: 'Re-enter your password',
+                                hintText: l10n?.authConfirmPasswordHint ?? 'Re-enter your password',
                                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                                 suffixIcon: IconButton(
                                   icon: Icon(_isConfirmObscure ? Icons.visibility_off : Icons.visibility),
@@ -276,8 +280,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               validator: (value) {
                                 if (_isSignUp) {
-                                  if (value == null || value.isEmpty) return 'Please confirm your password';
-                                  if (value != _passwordController.text) return 'Passwords do not match';
+                                  if (value == null || value.isEmpty) return l10n?.authConfirmRequired ?? 'Confirm your password';
+                                  if (value != _passwordController.text) return l10n?.authPasswordsMismatch ?? "Passwords don't match";
                                 }
                                 return null;
                               },

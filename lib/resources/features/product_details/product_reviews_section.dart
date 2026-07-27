@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../core/providers/review_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ProductReviewsSection extends ConsumerWidget {
   final String productId;
@@ -9,6 +10,7 @@ class ProductReviewsSection extends ConsumerWidget {
   const ProductReviewsSection({super.key, required this.productId});
 
   void _showAddReviewSheet(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     int selectedRating = 5;
     final commentController = TextEditingController();
     final theme = Theme.of(context);
@@ -62,7 +64,7 @@ class ProductReviewsSection extends ConsumerWidget {
                     maxLines: 4,
                     style: TextStyle(color: theme.colorScheme.onSurface),
                     decoration: InputDecoration(
-                      hintText: 'Share your experience with this product...',
+                      hintText: l10n?.reviewHint ?? 'Share your experience with this product',
                       hintStyle: TextStyle(color: theme.colorScheme.onSurface.withOpacity(0.5)),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       focusedBorder: OutlineInputBorder(
@@ -87,7 +89,7 @@ class ProductReviewsSection extends ConsumerWidget {
                         final text = commentController.text.trim();
                         if (text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Please share a text comment for your review.')),
+                            SnackBar(content: Text(l10n?.reviewNeedsComment ?? 'Write a comment before submitting')),
                           );
                           return;
                         }
@@ -147,7 +149,7 @@ class ProductReviewsSection extends ConsumerWidget {
                           );
                         }
                       },
-                      child: const Text('Submit Review', style: TextStyle(fontWeight: FontWeight.bold)),
+                      child: Text(l10n?.submitReview ?? 'Submit Review', style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -162,6 +164,7 @@ class ProductReviewsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final reviewsState = ref.watch(productReviewsProvider(productId));
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -180,7 +183,7 @@ class ProductReviewsSection extends ConsumerWidget {
             ),
             TextButton(
               onPressed: () => _showAddReviewSheet(context, ref),
-              child: const Text('Write Review', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: Text(l10n?.writeReview ?? 'Write Review', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -189,12 +192,15 @@ class ProductReviewsSection extends ConsumerWidget {
         // Reviews List View
         reviewsState.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, stack) => Text('Error loading reviews: $err', style: TextStyle(color: colorScheme.error)),
+          error: (err, stack) => Text(
+            l10n?.reviewsLoadFailed(err.toString()) ?? 'Error loading reviews: $err',
+            style: TextStyle(color: colorScheme.error),
+          ),
           data: (reviews) {
             if (reviews.isEmpty) {
-              return const Padding(
+              return Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
-                child: Text('No reviews yet. Be the first to review!', style: TextStyle(color: Colors.grey)),
+                child: Text(l10n?.noReviewsYet ?? 'No reviews yet. Be the first to review!', style: TextStyle(color: Colors.grey)),
               );
             }
 

@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 
 import '../../core/providers/coupon_provider.dart';
 import '../api/models/coupon_model.dart';
+import '../../../l10n/app_localizations.dart';
 import '../api/network/api_client.dart'; // Make sure this path points to your ApiClient
 
 class PromoCodeWidget extends ConsumerStatefulWidget {
@@ -87,6 +88,7 @@ class _PromoCodeWidgetState extends ConsumerState<PromoCodeWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final appliedCoupon = ref.watch(appliedCouponProvider);
@@ -108,7 +110,7 @@ class _PromoCodeWidgetState extends ConsumerState<PromoCodeWidget> {
                   controller: _controller,
                   textCapitalization: TextCapitalization.characters,
                   decoration: InputDecoration(
-                    hintText: 'Enter code (e.g., WELCOME10)',
+                    hintText: l10n?.promoHint ?? 'Enter code (e.g. WELCOME10)',
                     errorText: _errorMessage,
                     filled: true,
                     fillColor: theme.cardColor,
@@ -133,7 +135,7 @@ class _PromoCodeWidgetState extends ConsumerState<PromoCodeWidget> {
                   onPressed: _isLoading ? null : _validateAndApplyCoupon,
                   child: _isLoading
                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : const Text('Apply', style: TextStyle(fontWeight: FontWeight.bold)),
+                      : Text(l10n?.apply ?? 'Apply', style: TextStyle(fontWeight: FontWeight.bold)),
                 ),
               ),
             ],

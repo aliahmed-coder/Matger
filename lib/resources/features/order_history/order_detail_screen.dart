@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../core/api/models/order_model.dart';
 import '../../core/providers/order_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   final OrderModel order;
@@ -40,6 +41,7 @@ class OrderDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final statusColor = _getStatusColor(order.status);
@@ -52,7 +54,7 @@ class OrderDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Order Details', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(l10n?.orderDetailsTitle ?? 'Order Details', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -105,7 +107,7 @@ class OrderDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // --- SECTION 2: TIMELINE TRACKER ---
-            Text('Order Tracking', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text(l10n?.orderTracking ?? 'Order Tracking', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(20),
@@ -119,7 +121,7 @@ class OrderDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // --- SECTION 3: ITEM SUMMARY ---
-            Text('Items Summary', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text(l10n?.itemsSummary ?? 'Items Summary', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             ListView.separated(
               shrinkWrap: true,
@@ -175,7 +177,7 @@ class OrderDetailScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // --- SECTION 4: PAYMENT COST BREAKDOWN ---
-            Text('Payment Breakdown', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            Text(l10n?.paymentBreakdown ?? 'Payment Breakdown', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(16),
@@ -199,7 +201,9 @@ class OrderDetailScreen extends StatelessWidget {
                   _buildCostRow(
                     context,
                     'Shipping Fee',
-                    order.shippingFee == 0.0 ? 'Free' : '\$${order.shippingFee.toStringAsFixed(2)}',
+                    order.shippingFee == 0.0
+                        ? (l10n?.checkoutFree ?? 'Free')
+                        : '\$${order.shippingFee.toStringAsFixed(2)}',
                     isFreeShipping: order.shippingFee == 0.0,
                   ),
                   const Padding(
@@ -209,7 +213,7 @@ class OrderDetailScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Total Paid', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(l10n?.totalPaid ?? 'Total Paid', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       Text(
                         '\$${order.total.toStringAsFixed(2)}',
                         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: colorScheme.primary),
@@ -256,7 +260,7 @@ class OrderDetailScreen extends StatelessWidget {
                         ),
                         onPressed: () => _showReturnBottomSheet(context),
                         icon: const Icon(Icons.assignment_return_outlined, size: 20),
-                        label: const Text('Request Return / Refund', style: TextStyle(fontWeight: FontWeight.bold)),
+                        label: Text(l10n?.requestReturn ?? 'Request Return / Refund', style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                     ),
                   ],
@@ -444,6 +448,7 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     // Look back up to pull order information directly from ancestral widget tree context
     final orderDetailScreen = context.findAncestorWidgetOfExactType<OrderDetailScreen>();
     if (orderDetailScreen == null) return const SizedBox.shrink();
@@ -500,14 +505,14 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
                     ),
                   ],
                 )
-                    : Text('Qty: ${item.quantity}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                    : Text(l10n?.qtyLabel('${item.quantity}') ?? 'Qty: ${item.quantity}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
               );
             },
           ),
         ),
 
         const SizedBox(height: 16),
-        const Text('Reason for Return', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+        Text(l10n?.returnReason ?? 'Reason for Return', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
         const SizedBox(height: 8),
 
         // Reason drop-down input selector field
@@ -521,7 +526,7 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
             child: DropdownButton<String>(
               isExpanded: true,
               value: _chosenReason,
-              hint: const Text('Select a reason', style: TextStyle(fontSize: 14, color: Colors.grey)),
+              hint: Text(l10n?.selectReason ?? 'Select a reason', style: TextStyle(fontSize: 14, color: Colors.grey)),
               items: widget.reasons.map((r) {
                 return DropdownMenuItem(value: r, child: Text(r, style: const TextStyle(fontSize: 14)));
               }).toList(),
@@ -531,7 +536,7 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
         ),
 
         const SizedBox(height: 16),
-        const Text('Additional Notes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+        Text(l10n?.additionalNotes ?? 'Additional Notes', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
         const SizedBox(height: 8),
 
         // Text field input module for clarification items
@@ -540,7 +545,7 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
           maxLines: 3,
           style: const TextStyle(fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'Provide detailed feedback for processing reviews...',
+            hintText: l10n?.returnNotesHint ?? 'Tell us what went wrong',
             hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
             contentPadding: const EdgeInsets.all(12),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
@@ -583,13 +588,13 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
                   // Execution validation criteria tests
                   if (compiledPayloadItems.isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Please mark at least one item to proceed with return checks.')),
+                      SnackBar(content: Text(l10n?.returnPickItem ?? 'Pick at least one item to return')),
                     );
                     return;
                   }
                   if (_chosenReason == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Please select a support operational claim reason.')),
+                      SnackBar(content: Text(l10n?.returnPickReason ?? 'Choose a reason for the return')),
                     );
                     return;
                   }
@@ -605,9 +610,9 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
                   if (context.mounted) {
                     if (success) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                           backgroundColor: Colors.green,
-                          content: Text('Return Request Submitted Successfully!'),
+                          content: Text(l10n?.returnSubmitted ?? 'Return request submitted'),
                         ),
                       );
                       ref.read(returnRequestProvider.notifier).reset();
@@ -627,7 +632,7 @@ class _ReturnFormContentState extends State<ReturnFormContent> {
                 },
                 child: isLoading
                     ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
-                    : const Text('Submit Request', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                    : Text(l10n?.submitRequest ?? 'Submit Request', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
               ),
             );
           },

@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // IMPORTANT: Adjust this import to point to where you saved the provider!
 import '../../core/providers/shipping_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ShippingSelectorWidget extends ConsumerWidget {
   const ShippingSelectorWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -19,14 +21,14 @@ class ShippingSelectorWidget extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Shipping Method',
+          l10n?.shippingMethod ?? 'Shipping Method',
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
 
         shippingFuture.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, stack) => Text('Error: $err'),
+          error: (err, stack) => Text(l10n?.shippingLoadFailed(err.toString()) ?? 'Error: $err'),
           data: (methods) {
             // Auto-select the first method if none is selected yet
             if (selectedShipping == null && methods.isNotEmpty) {
@@ -71,14 +73,19 @@ class ShippingSelectorWidget extends ConsumerWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Est. Delivery: ${method.estimatedDeliveryDays} ${method.estimatedDeliveryDays == 1 ? 'Day' : 'Days'}',
+                                method.estimatedDeliveryDays == 1
+                                    ? (l10n?.estDeliveryOneDay ?? 'Est. delivery: 1 day')
+                                    : (l10n?.estDeliveryDays('${method.estimatedDeliveryDays}') ??
+                                        'Est. delivery: ${method.estimatedDeliveryDays} days'),
                                 style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                               ),
                             ],
                           ),
                         ),
                         Text(
-                          method.baseCost == 0.0 ? 'Free' : '\$${method.baseCost.toStringAsFixed(2)}',
+                          method.baseCost == 0.0
+                              ? (l10n?.checkoutFree ?? 'Free')
+                              : '\$${method.baseCost.toStringAsFixed(2)}',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,

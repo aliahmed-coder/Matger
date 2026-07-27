@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../core/api/models/address_model.dart';
 import '../../core/providers/addresses_provider.dart';
 
@@ -51,6 +52,7 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
   }
 
   void _showAddressModal(BuildContext context, {CustomerAddressModel? existingAddress}) {
+    final l10n = AppLocalizations.of(context);
     if (existingAddress != null) {
       _labelController.text = existingAddress.label;
       _nameController.text = existingAddress.fullName;
@@ -93,12 +95,7 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
         return StatefulBuilder(
           builder: (context, setModalState) {
             return Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom,
-                left: 16,
-                right: 16,
-                top: 24,
-              ),
+              padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom, left: 16, right: 16, top: 24),
               child: Form(
                 key: _formKey,
                 child: SingleChildScrollView(
@@ -107,26 +104,30 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        existingAddress == null ? 'Add New Address' : 'Edit Address',
+                        existingAddress == null
+                            ? (l10n?.addressAddNew ?? 'Add New Address')
+                            : (l10n?.addressEditTitle ?? 'Edit Address'),
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _labelController,
-                        decoration: const InputDecoration(labelText: 'Label (e.g., Home, Work)'),
-                        validator: (value) => value!.isEmpty ? 'Required' : null,
+                        decoration: InputDecoration(labelText: l10n?.addressLabelField ?? 'Label (e.g. Home, Work)'),
+                        validator: (value) => value!.isEmpty ? (l10n?.addressEnterLabel ?? 'Name this address') : null,
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
                         controller: _nameController,
-                        decoration: const InputDecoration(labelText: 'Full Name'),
-                        validator: (value) => value!.isEmpty ? 'Required' : null,
+                        decoration: InputDecoration(labelText: l10n?.addressFullName ?? 'Full name'),
+                        validator: (value) =>
+                            value!.isEmpty ? (l10n?.addressEnterFullName ?? "Enter the recipient's name") : null,
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
                         controller: _phoneController,
-                        decoration: const InputDecoration(labelText: 'Phone Number'),
-                        validator: (value) => value!.isEmpty ? 'Required' : null,
+                        decoration: InputDecoration(labelText: l10n?.addressPhone ?? 'Phone number'),
+                        validator: (value) =>
+                            value!.isEmpty ? (l10n?.addressEnterPhone ?? 'Enter a phone number') : null,
                       ),
                       const SizedBox(height: 12),
                       Row(
@@ -134,15 +135,16 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
                           Expanded(
                             child: TextFormField(
                               controller: _cityController,
-                              decoration: const InputDecoration(labelText: 'City'),
-                              validator: (value) => value!.isEmpty ? 'Required' : null,
+                              decoration: InputDecoration(labelText: l10n?.addressCity ?? 'City'),
+                              validator: (value) =>
+                                  value!.isEmpty ? (l10n?.addressEnterCity ?? 'Enter the city') : null,
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: TextFormField(
                               controller: _areaController,
-                              decoration: const InputDecoration(labelText: 'Area / Neighborhood'),
+                              decoration: InputDecoration(labelText: l10n?.addressArea ?? 'Area / neighborhood'),
                             ),
                           ),
                         ],
@@ -150,8 +152,8 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
                       const SizedBox(height: 12),
                       TextFormField(
                         controller: _streetController,
-                        decoration: const InputDecoration(labelText: 'Street Name / No.'),
-                        validator: (value) => value!.isEmpty ? 'Required' : null,
+                        decoration: InputDecoration(labelText: l10n?.addressStreet ?? 'Street name / no.'),
+                        validator: (value) => value!.isEmpty ? (l10n?.addressEnterStreet ?? 'Enter the street') : null,
                       ),
                       const SizedBox(height: 12),
                       // 🌟 NEW: Building, Floor, Apartment grouped cleanly in a Row
@@ -160,21 +162,21 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
                           Expanded(
                             child: TextFormField(
                               controller: _buildingController,
-                              decoration: const InputDecoration(labelText: 'Bldg / Block'),
+                              decoration: InputDecoration(labelText: l10n?.addressBuilding ?? 'Bldg / block'),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: TextFormField(
                               controller: _floorController,
-                              decoration: const InputDecoration(labelText: 'Floor'),
+                              decoration: InputDecoration(labelText: l10n?.addressFloor ?? 'Floor'),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: TextFormField(
                               controller: _apartmentController,
-                              decoration: const InputDecoration(labelText: 'Apt No.'),
+                              decoration: InputDecoration(labelText: l10n?.addressApt ?? 'Apt no.'),
                             ),
                           ),
                         ],
@@ -183,30 +185,36 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
                       // 🌟 NEW: Postal Code & Notes
                       TextFormField(
                         controller: _postalCodeController,
-                        decoration: const InputDecoration(labelText: 'Postal Code (Optional)'),
+                        decoration: InputDecoration(labelText: l10n?.addressPostalCode ?? 'Postal code (optional)'),
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
                         controller: _notesController,
-                        decoration: const InputDecoration(labelText: 'Delivery Notes (Optional)'),
+                        decoration: InputDecoration(
+                          labelText: l10n?.addressDeliveryNotes ?? 'Delivery notes (optional)',
+                        ),
                       ),
                       const SizedBox(height: 12),
                       CheckboxListTile(
                         title: Text(
                           isAlreadyDefault ? 'This is your Default Address' : 'Set as Default Address',
-                          style: TextStyle(
-                            color: isAlreadyDefault ? Colors.grey : null,
-                          ),
+                          style: TextStyle(color: isAlreadyDefault ? Colors.grey : null),
                         ),
                         subtitle: isAlreadyDefault
-                            ? const Text('To remove this as default, set a different address as default first.', style: TextStyle(fontSize: 12))
+                            ? Text(
+                                l10n?.addressDefaultLocked ??
+                                    'To remove this as default, set a different address as default first.',
+                                style: const TextStyle(fontSize: 12),
+                              )
                             : null,
                         value: _setAsDefault,
-                        onChanged: isAlreadyDefault ? null : (val) {
-                          setModalState(() {
-                            _setAsDefault = val ?? false;
-                          });
-                        },
+                        onChanged: isAlreadyDefault
+                            ? null
+                            : (val) {
+                                setModalState(() {
+                                  _setAsDefault = val ?? false;
+                                });
+                              },
                         contentPadding: EdgeInsets.zero,
                         controlAffinity: ListTileControlAffinity.leading,
                       ),
@@ -262,96 +270,114 @@ class _ShippingAddressesScreenState extends ConsumerState<ShippingAddressesScree
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final addressesAsync = ref.watch(customerAddressesProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Shipping Addresses', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(
+          l10n?.shippingAddresses ?? 'Shipping Addresses',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         elevation: 0,
       ),
-      body: addressesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text('Error: $error')),
-        data: (addresses) {
-          if (addresses.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(customerAddressesProvider);
+          await ref.read(customerAddressesProvider.future);
+        },
+        child: addressesAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stack) => Center(child: Text(l10n?.addressLoadFailed(error.toString()) ?? 'Error: $error')),
+          data: (addresses) {
+            if (addresses.isEmpty) {
+              // Scrollable so the empty state can still be pulled to refresh.
+              return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 children: [
+                  const SizedBox(height: 140),
                   Icon(Icons.location_off_outlined, size: 80, color: Colors.grey.shade400),
                   const SizedBox(height: 16),
-                  const Text('No saved addresses', style: TextStyle(fontSize: 18, color: Colors.grey)),
-                ],
-              ),
-            );
-          }
-
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: addresses.length,
-            itemBuilder: (context, index) {
-              final address = addresses[index];
-
-              return Dismissible(
-                key: Key(address.id),
-                direction: DismissDirection.endToStart,
-                background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
-                  decoration: BoxDecoration(
-                    color: Colors.redAccent,
-                    borderRadius: BorderRadius.circular(12),
+                  Text(
+                    l10n?.addressNoneSaved ?? 'No saved addresses',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 18, color: Colors.grey),
                   ),
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-                onDismissed: (direction) {
-                  ref.read(customerAddressesProvider.notifier).deleteAddress(address.id);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Address deleted'), duration: Duration(seconds: 2)),
-                  );
-                },
-                child: Card(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  elevation: 2,
-                  child: ListTile(
-                    onTap: () => _showAddressModal(context, existingAddress: address),
-                    contentPadding: const EdgeInsets.all(16),
-                    title: Row(
-                      children: [
-                        Text(address.label, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        if (address.isDefault) ...[
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: Text('Default', style: TextStyle(fontSize: 10, color: theme.colorScheme.onPrimaryContainer)),
-                          ),
-                        ],
-                      ],
-                    ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 8.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                ],
+              );
+            }
+
+            return ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(16),
+              itemCount: addresses.length,
+              itemBuilder: (context, index) {
+                final address = addresses[index];
+
+                return Dismissible(
+                  key: Key(address.id),
+                  direction: DismissDirection.endToStart,
+                  background: Container(
+                    alignment: Alignment.centerRight,
+                    padding: const EdgeInsets.only(right: 20),
+                    decoration: BoxDecoration(color: Colors.redAccent, borderRadius: BorderRadius.circular(12)),
+                    child: const Icon(Icons.delete, color: Colors.white),
+                  ),
+                  onDismissed: (direction) {
+                    ref.read(customerAddressesProvider.notifier).deleteAddress(address.id);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(l10n?.addressDeleted ?? 'Address deleted'),
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                  },
+                  child: Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    elevation: 2,
+                    child: ListTile(
+                      onTap: () => _showAddressModal(context, existingAddress: address),
+                      contentPadding: const EdgeInsets.all(16),
+                      title: Row(
                         children: [
-                          Text(address.fullName, style: const TextStyle(fontWeight: FontWeight.w600)),
-                          Text(address.formattedAddress),
-                          const SizedBox(height: 4),
-                          Text(address.phoneNumber, style: TextStyle(color: Colors.grey.shade700)),
+                          Text(address.label, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          if (address.isDefault) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: theme.colorScheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Text(
+                                l10n?.addressDefaultBadge ?? 'Default',
+                                style: TextStyle(fontSize: 10, color: theme.colorScheme.onPrimaryContainer),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(address.fullName, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Text(address.formattedAddress),
+                            const SizedBox(height: 4),
+                            Text(address.phoneNumber, style: TextStyle(color: Colors.grey.shade700)),
+                          ],
+                        ),
+                      ),
+                      trailing: const Icon(Icons.edit_outlined, color: Colors.grey),
                     ),
-                    trailing: const Icon(Icons.edit_outlined, color: Colors.grey),
                   ),
-                ),
-              );
-            },
-          );
-        },
+                );
+              },
+            );
+          },
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddressModal(context),

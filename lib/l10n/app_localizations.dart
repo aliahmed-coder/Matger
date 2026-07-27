@@ -445,6 +445,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pay when you receive your order'**
   String get cashOnDeliverySubtitle;
+
+  /// No description provided for @checkoutOrderSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Summary'**
+  String get checkoutOrderSummary;
+
+  /// No description provided for @checkoutSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get checkoutSubtotal;
+
+  /// No description provided for @checkoutDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get checkoutDiscount;
+
+  /// No description provided for @checkoutShippingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Fee'**
+  String get checkoutShippingFee;
+
+  /// No description provided for @checkoutFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get checkoutFree;
+
+  /// No description provided for @checkoutPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Order'**
+  String get checkoutPlaceOrder;
+
+  /// No description provided for @checkoutSelectAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery address'**
+  String get checkoutSelectAddress;
+
+  /// No description provided for @checkoutSelectShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a shipping method'**
+  String get checkoutSelectShipping;
+
+  /// No description provided for @checkoutCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get checkoutCartEmpty;
+
+  /// No description provided for @checkoutOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} placed'**
+  String checkoutOrderPlaced(String number);
+
+  /// No description provided for @checkoutOrderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t place your order. {message}'**
+  String checkoutOrderFailed(String message);
+
+  /// No description provided for @addressLabelField.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (e.g. Home, Work)'**
+  String get addressLabelField;
+
+  /// No description provided for @addressFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get addressFullName;
+
+  /// No description provided for @addressPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get addressPhone;
+
+  /// No description provided for @addressCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get addressCity;
+
+  /// No description provided for @addressArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area / neighborhood'**
+  String get addressArea;
+
+  /// No description provided for @addressStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street name / no.'**
+  String get addressStreet;
+
+  /// No description provided for @addressBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Bldg / block'**
+  String get addressBuilding;
+
+  /// No description provided for @addressFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get addressFloor;
+
+  /// No description provided for @addressApt.
+  ///
+  /// In en, this message translates to:
+  /// **'Apt no.'**
+  String get addressApt;
+
+  /// No description provided for @addressPostalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code (optional)'**
+  String get addressPostalCode;
+
+  /// No description provided for @addressDeliveryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery notes (optional)'**
+  String get addressDeliveryNotes;
+
+  /// No description provided for @addressDefaultLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'To remove this as default, set a different address as default first.'**
+  String get addressDefaultLocked;
+
+  /// No description provided for @addressLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your addresses. {error}'**
+  String addressLoadFailed(String error);
+
+  /// No description provided for @addressNoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved addresses'**
+  String get addressNoneSaved;
+
+  /// No description provided for @addressDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Address deleted'**
+  String get addressDeleted;
+
+  /// No description provided for @addressDefaultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get addressDefaultBadge;
+
+  /// No description provided for @addressEnterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name this address'**
+  String get addressEnterLabel;
+
+  /// No description provided for @addressEnterFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recipient\'s name'**
+  String get addressEnterFullName;
+
+  /// No description provided for @addressEnterPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number'**
+  String get addressEnterPhone;
+
+  /// No description provided for @addressEnterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the city'**
+  String get addressEnterCity;
+
+  /// No description provided for @addressEnterArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the area'**
+  String get addressEnterArea;
+
+  /// No description provided for @addressEnterStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the street'**
+  String get addressEnterStreet;
+
+  /// No description provided for @authFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get authFullName;
+
+  /// No description provided for @authFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get authFullNameHint;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get authEmail;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get authEmailHint;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authPasswordHint;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authConfirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get authConfirmPasswordHint;
+
+  /// No description provided for @addressAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Address'**
+  String get addressAddNew;
+
+  /// No description provided for @addressEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Address'**
+  String get addressEditTitle;
+
+  /// No description provided for @orderDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Details'**
+  String get orderDetailsTitle;
+
+  /// No description provided for @orderTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Tracking'**
+  String get orderTracking;
+
+  /// No description provided for @itemsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Items Summary'**
+  String get itemsSummary;
+
+  /// No description provided for @paymentBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Breakdown'**
+  String get paymentBreakdown;
+
+  /// No description provided for @totalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid'**
+  String get totalPaid;
+
+  /// No description provided for @requestReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Return / Refund'**
+  String get requestReturn;
+
+  /// No description provided for @qtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {count}'**
+  String qtyLabel(String count);
+
+  /// No description provided for @returnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for Return'**
+  String get returnReason;
+
+  /// No description provided for @selectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a reason'**
+  String get selectReason;
+
+  /// No description provided for @additionalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Notes'**
+  String get additionalNotes;
+
+  /// No description provided for @returnNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what went wrong'**
+  String get returnNotesHint;
+
+  /// No description provided for @returnPickItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one item to return'**
+  String get returnPickItem;
+
+  /// No description provided for @returnPickReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason for the return'**
+  String get returnPickReason;
+
+  /// No description provided for @returnSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Return request submitted'**
+  String get returnSubmitted;
+
+  /// No description provided for @submitRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Request'**
+  String get submitRequest;
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your experience with this product'**
+  String get reviewHint;
+
+  /// No description provided for @reviewNeedsComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment before submitting'**
+  String get reviewNeedsComment;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Review'**
+  String get submitReview;
+
+  /// No description provided for @writeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Review'**
+  String get writeReview;
+
+  /// No description provided for @reviewsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reviews. {error}'**
+  String reviewsLoadFailed(String error);
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet. Be the first to review!'**
+  String get noReviewsYet;
+
+  /// No description provided for @lightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
+  String get lightMode;
+
+  /// No description provided for @systemDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'System Default'**
+  String get systemDefault;
+
+  /// No description provided for @ordersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your orders. {error}'**
+  String ordersLoadFailed(String error);
+
+  /// No description provided for @totalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: '**
+  String get totalLabel;
+
+  /// No description provided for @catalogLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the catalogue'**
+  String get catalogLoadFailed;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your profile.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manage;
+
+  /// No description provided for @addressesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your addresses. {error}'**
+  String addressesLoadFailed(String error);
+
+  /// No description provided for @promoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter code (e.g. WELCOME10)'**
+  String get promoHint;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @shippingLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shipping methods. {error}'**
+  String shippingLoadFailed(String error);
+
+  /// No description provided for @deliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Address'**
+  String get deliveryAddress;
+
+  /// No description provided for @shippingMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Method'**
+  String get shippingMethod;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Method'**
+  String get paymentMethod;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get noAccountYet;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get accountCreated;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @createYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createYourAccount;
+
+  /// No description provided for @signInToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your account'**
+  String get signInToAccount;
+
+  /// No description provided for @authEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get authEnterName;
+
+  /// No description provided for @authEnterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get authEnterEmail;
+
+  /// No description provided for @authEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get authEnterValidEmail;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get authPasswordTooShort;
+
+  /// No description provided for @authPasswordNeedsUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one uppercase letter'**
+  String get authPasswordNeedsUpper;
+
+  /// No description provided for @authPasswordNeedsLower.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one lowercase letter'**
+  String get authPasswordNeedsLower;
+
+  /// No description provided for @authConfirmRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get authConfirmRequired;
+
+  /// No description provided for @authPasswordsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get authPasswordsMismatch;
+
+  /// No description provided for @noAddressesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No addresses found'**
+  String get noAddressesFound;
+
+  /// No description provided for @estDeliveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. delivery: {days} days'**
+  String estDeliveryDays(String days);
+
+  /// No description provided for @estDeliveryOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. delivery: 1 day'**
+  String get estDeliveryOneDay;
 }
 
 class _AppLocalizationsDelegate

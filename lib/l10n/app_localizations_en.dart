@@ -186,4 +186,320 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cashOnDeliverySubtitle => 'Pay when you receive your order';
+
+  @override
+  String get checkoutOrderSummary => 'Order Summary';
+
+  @override
+  String get checkoutSubtotal => 'Subtotal';
+
+  @override
+  String get checkoutDiscount => 'Discount';
+
+  @override
+  String get checkoutShippingFee => 'Shipping Fee';
+
+  @override
+  String get checkoutFree => 'Free';
+
+  @override
+  String get checkoutPlaceOrder => 'Place Order';
+
+  @override
+  String get checkoutSelectAddress => 'Choose a delivery address';
+
+  @override
+  String get checkoutSelectShipping => 'Choose a shipping method';
+
+  @override
+  String get checkoutCartEmpty => 'Your cart is empty';
+
+  @override
+  String checkoutOrderPlaced(String number) {
+    return 'Order $number placed';
+  }
+
+  @override
+  String checkoutOrderFailed(String message) {
+    return 'Couldn\'t place your order. $message';
+  }
+
+  @override
+  String get addressLabelField => 'Label (e.g. Home, Work)';
+
+  @override
+  String get addressFullName => 'Full name';
+
+  @override
+  String get addressPhone => 'Phone number';
+
+  @override
+  String get addressCity => 'City';
+
+  @override
+  String get addressArea => 'Area / neighborhood';
+
+  @override
+  String get addressStreet => 'Street name / no.';
+
+  @override
+  String get addressBuilding => 'Bldg / block';
+
+  @override
+  String get addressFloor => 'Floor';
+
+  @override
+  String get addressApt => 'Apt no.';
+
+  @override
+  String get addressPostalCode => 'Postal code (optional)';
+
+  @override
+  String get addressDeliveryNotes => 'Delivery notes (optional)';
+
+  @override
+  String get addressDefaultLocked =>
+      'To remove this as default, set a different address as default first.';
+
+  @override
+  String addressLoadFailed(String error) {
+    return 'Couldn\'t load your addresses. $error';
+  }
+
+  @override
+  String get addressNoneSaved => 'No saved addresses';
+
+  @override
+  String get addressDeleted => 'Address deleted';
+
+  @override
+  String get addressDefaultBadge => 'Default';
+
+  @override
+  String get addressEnterLabel => 'Name this address';
+
+  @override
+  String get addressEnterFullName => 'Enter the recipient\'s name';
+
+  @override
+  String get addressEnterPhone => 'Enter a phone number';
+
+  @override
+  String get addressEnterCity => 'Enter the city';
+
+  @override
+  String get addressEnterArea => 'Enter the area';
+
+  @override
+  String get addressEnterStreet => 'Enter the street';
+
+  @override
+  String get authFullName => 'Full Name';
+
+  @override
+  String get authFullNameHint => 'Enter your full name';
+
+  @override
+  String get authEmail => 'Email Address';
+
+  @override
+  String get authEmailHint => 'Enter your email address';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authPasswordHint => 'Enter your password';
+
+  @override
+  String get authConfirmPassword => 'Confirm Password';
+
+  @override
+  String get authConfirmPasswordHint => 'Re-enter your password';
+
+  @override
+  String get addressAddNew => 'Add New Address';
+
+  @override
+  String get addressEditTitle => 'Edit Address';
+
+  @override
+  String get orderDetailsTitle => 'Order Details';
+
+  @override
+  String get orderTracking => 'Order Tracking';
+
+  @override
+  String get itemsSummary => 'Items Summary';
+
+  @override
+  String get paymentBreakdown => 'Payment Breakdown';
+
+  @override
+  String get totalPaid => 'Total Paid';
+
+  @override
+  String get requestReturn => 'Request Return / Refund';
+
+  @override
+  String qtyLabel(String count) {
+    return 'Qty: $count';
+  }
+
+  @override
+  String get returnReason => 'Reason for Return';
+
+  @override
+  String get selectReason => 'Select a reason';
+
+  @override
+  String get additionalNotes => 'Additional Notes';
+
+  @override
+  String get returnNotesHint => 'Tell us what went wrong';
+
+  @override
+  String get returnPickItem => 'Pick at least one item to return';
+
+  @override
+  String get returnPickReason => 'Choose a reason for the return';
+
+  @override
+  String get returnSubmitted => 'Return request submitted';
+
+  @override
+  String get submitRequest => 'Submit Request';
+
+  @override
+  String get reviewHint => 'Share your experience with this product';
+
+  @override
+  String get reviewNeedsComment => 'Write a comment before submitting';
+
+  @override
+  String get submitReview => 'Submit Review';
+
+  @override
+  String get writeReview => 'Write Review';
+
+  @override
+  String reviewsLoadFailed(String error) {
+    return 'Couldn\'t load reviews. $error';
+  }
+
+  @override
+  String get noReviewsYet => 'No reviews yet. Be the first to review!';
+
+  @override
+  String get lightMode => 'Light Mode';
+
+  @override
+  String get systemDefault => 'System Default';
+
+  @override
+  String ordersLoadFailed(String error) {
+    return 'Couldn\'t load your orders. $error';
+  }
+
+  @override
+  String get totalLabel => 'Total: ';
+
+  @override
+  String get catalogLoadFailed => 'Couldn\'t load the catalogue';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get profileLoadFailed => 'Couldn\'t load your profile.';
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String addressesLoadFailed(String error) {
+    return 'Couldn\'t load your addresses. $error';
+  }
+
+  @override
+  String get promoHint => 'Enter code (e.g. WELCOME10)';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String shippingLoadFailed(String error) {
+    return 'Couldn\'t load shipping methods. $error';
+  }
+
+  @override
+  String get deliveryAddress => 'Delivery Address';
+
+  @override
+  String get shippingMethod => 'Shipping Method';
+
+  @override
+  String get paymentMethod => 'Payment Method';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account? ';
+
+  @override
+  String get noAccountYet => 'Don\'t have an account? ';
+
+  @override
+  String get accountCreated => 'Account created';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get createYourAccount => 'Create your account';
+
+  @override
+  String get signInToAccount => 'Sign in to your account';
+
+  @override
+  String get authEnterName => 'Enter your name';
+
+  @override
+  String get authEnterEmail => 'Enter your email';
+
+  @override
+  String get authEnterValidEmail => 'Enter a valid email';
+
+  @override
+  String get authPasswordRequired => 'Enter your password';
+
+  @override
+  String get authPasswordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get authPasswordNeedsUpper => 'Add at least one uppercase letter';
+
+  @override
+  String get authPasswordNeedsLower => 'Add at least one lowercase letter';
+
+  @override
+  String get authConfirmRequired => 'Confirm your password';
+
+  @override
+  String get authPasswordsMismatch => 'Passwords don\'t match';
+
+  @override
+  String get noAddressesFound => 'No addresses found';
+
+  @override
+  String estDeliveryDays(String days) {
+    return 'Est. delivery: $days days';
+  }
+
+  @override
+  String get estDeliveryOneDay => 'Est. delivery: 1 day';
 }
