@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/payment_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CheckoutPaymentSelector extends ConsumerWidget {
   const CheckoutPaymentSelector({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final selectedMethod = ref.watch(selectedPaymentMethodProvider);
@@ -15,7 +17,7 @@ class CheckoutPaymentSelector extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Payment Method',
+          l10n?.paymentMethod ?? 'Payment Method',
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),

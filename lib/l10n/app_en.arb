@@ -27,42 +27,204 @@
   "tryAdjustingSearch": "Try adjusting your search or category.",
   "addedToCart": "added to cart!",
   "myCart": "My Cart",
-    "clearCart": "Clear Cart",
-    "yourCartIsEmpty": "Your cart is empty",
-    "emptyCartSubtitle": "Looks like you haven't added anything yet.",
-    "totalPayment": "Total Payment",
-    "checkout": "Checkout",
-    "proceedingToCheckout": "Proceeding to Checkout...",
-    "cartItemSize": "Size",
-    "savedItems": "Saved Items",
-      "noFavoritesYet": "No favorites yet",
-      "emptyFavoritesSubtitle": "Tap the heart on a product to save it.",
-      "selectColor": "Select Color",
-        "selectSizeAndColorValidation": "Please select a size and color!",
-        "colorBlack": "Black",
-        "colorGrey": "Grey",
-        "colorBrown": "Brown",
-        "colorRed": "Red",
-        "colorCustom": "Custom",
-        "reviewsCount": "({count} Reviews)",
-        "selectSize": "Select Size",
-          "description": "Description",
-          "dummyDescription": "This is a premium quality product designed for maximum comfort and durability. Perfect for everyday use. Made with high-grade materials to ensure it lasts a lifetime.",
-          "addToCart": "Add to Cart",
-          "savedCards": "Saved Cards",
-            "cardExpires": "Expires {date}",
-            "@cardExpires": {
-              "placeholders": {
-                "date": {
-                  "type": "String"
-                }
-              }
-            },
-            "addNewCard": "Add New Card",
-            "addingCardsDisabled": "Adding cards disabled in demo mode",
-            "digitalWalletsAndOthers": "Digital Wallets & Others",
-            "applePay": "Apple Pay",
-            "googlePay": "Google Pay",
-            "cashOnDelivery": "Cash on Delivery",
-            "cashOnDeliverySubtitle": "Pay when you receive your order"
+  "clearCart": "Clear Cart",
+  "yourCartIsEmpty": "Your cart is empty",
+  "emptyCartSubtitle": "Looks like you haven't added anything yet.",
+  "totalPayment": "Total Payment",
+  "checkout": "Checkout",
+  "proceedingToCheckout": "Proceeding to Checkout...",
+  "cartItemSize": "Size",
+  "savedItems": "Saved Items",
+  "noFavoritesYet": "No favorites yet",
+  "emptyFavoritesSubtitle": "Tap the heart on a product to save it.",
+  "selectColor": "Select Color",
+  "selectSizeAndColorValidation": "Please select a size and color!",
+  "colorBlack": "Black",
+  "colorGrey": "Grey",
+  "colorBrown": "Brown",
+  "colorRed": "Red",
+  "colorCustom": "Custom",
+  "reviewsCount": "({count} Reviews)",
+  "selectSize": "Select Size",
+  "description": "Description",
+  "dummyDescription": "This is a premium quality product designed for maximum comfort and durability. Perfect for everyday use. Made with high-grade materials to ensure it lasts a lifetime.",
+  "addToCart": "Add to Cart",
+  "savedCards": "Saved Cards",
+  "cardExpires": "Expires {date}",
+  "@cardExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addNewCard": "Add New Card",
+  "addingCardsDisabled": "Adding cards disabled in demo mode",
+  "digitalWalletsAndOthers": "Digital Wallets & Others",
+  "applePay": "Apple Pay",
+  "googlePay": "Google Pay",
+  "cashOnDelivery": "Cash on Delivery",
+  "cashOnDeliverySubtitle": "Pay when you receive your order",
+  "checkoutOrderSummary": "Order Summary",
+  "checkoutSubtotal": "Subtotal",
+  "checkoutDiscount": "Discount",
+  "checkoutShippingFee": "Shipping Fee",
+  "checkoutFree": "Free",
+  "checkoutPlaceOrder": "Place Order",
+  "checkoutSelectAddress": "Choose a delivery address",
+  "checkoutSelectShipping": "Choose a shipping method",
+  "checkoutCartEmpty": "Your cart is empty",
+  "checkoutOrderPlaced": "Order {number} placed",
+  "@checkoutOrderPlaced": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutOrderFailed": "Couldn't place your order. {message}",
+  "@checkoutOrderFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "addressLabelField": "Label (e.g. Home, Work)",
+  "addressFullName": "Full name",
+  "addressPhone": "Phone number",
+  "addressCity": "City",
+  "addressArea": "Area / neighborhood",
+  "addressStreet": "Street name / no.",
+  "addressBuilding": "Bldg / block",
+  "addressFloor": "Floor",
+  "addressApt": "Apt no.",
+  "addressPostalCode": "Postal code (optional)",
+  "addressDeliveryNotes": "Delivery notes (optional)",
+  "addressDefaultLocked": "To remove this as default, set a different address as default first.",
+  "addressLoadFailed": "Couldn't load your addresses. {error}",
+  "@addressLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "addressNoneSaved": "No saved addresses",
+  "addressDeleted": "Address deleted",
+  "addressDefaultBadge": "Default",
+  "addressEnterLabel": "Name this address",
+  "addressEnterFullName": "Enter the recipient's name",
+  "addressEnterPhone": "Enter a phone number",
+  "addressEnterCity": "Enter the city",
+  "addressEnterArea": "Enter the area",
+  "addressEnterStreet": "Enter the street",
+  "authFullName": "Full Name",
+  "authFullNameHint": "Enter your full name",
+  "authEmail": "Email Address",
+  "authEmailHint": "Enter your email address",
+  "authPassword": "Password",
+  "authPasswordHint": "Enter your password",
+  "authConfirmPassword": "Confirm Password",
+  "authConfirmPasswordHint": "Re-enter your password",
+  "addressAddNew": "Add New Address",
+  "addressEditTitle": "Edit Address",
+  "orderDetailsTitle": "Order Details",
+  "orderTracking": "Order Tracking",
+  "itemsSummary": "Items Summary",
+  "paymentBreakdown": "Payment Breakdown",
+  "totalPaid": "Total Paid",
+  "requestReturn": "Request Return / Refund",
+  "qtyLabel": "Qty: {count}",
+  "@qtyLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "returnReason": "Reason for Return",
+  "selectReason": "Select a reason",
+  "additionalNotes": "Additional Notes",
+  "returnNotesHint": "Tell us what went wrong",
+  "returnPickItem": "Pick at least one item to return",
+  "returnPickReason": "Choose a reason for the return",
+  "returnSubmitted": "Return request submitted",
+  "submitRequest": "Submit Request",
+  "reviewHint": "Share your experience with this product",
+  "reviewNeedsComment": "Write a comment before submitting",
+  "submitReview": "Submit Review",
+  "writeReview": "Write Review",
+  "reviewsLoadFailed": "Couldn't load reviews. {error}",
+  "@reviewsLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noReviewsYet": "No reviews yet. Be the first to review!",
+  "lightMode": "Light Mode",
+  "systemDefault": "System Default",
+  "ordersLoadFailed": "Couldn't load your orders. {error}",
+  "@ordersLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "totalLabel": "Total: ",
+  "catalogLoadFailed": "Couldn't load the catalogue",
+  "retry": "Retry",
+  "profileLoadFailed": "Couldn't load your profile.",
+  "manage": "Manage",
+  "addressesLoadFailed": "Couldn't load your addresses. {error}",
+  "@addressesLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "promoHint": "Enter code (e.g. WELCOME10)",
+  "apply": "Apply",
+  "shippingLoadFailed": "Couldn't load shipping methods. {error}",
+  "@shippingLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryAddress": "Delivery Address",
+  "shippingMethod": "Shipping Method",
+  "paymentMethod": "Payment Method",
+  "createAccount": "Create Account",
+  "signIn": "Sign In",
+  "alreadyHaveAccount": "Already have an account? ",
+  "noAccountYet": "Don't have an account? ",
+  "accountCreated": "Account created",
+  "welcomeBack": "Welcome back",
+  "createYourAccount": "Create your account",
+  "signInToAccount": "Sign in to your account",
+  "authEnterName": "Enter your name",
+  "authEnterEmail": "Enter your email",
+  "authEnterValidEmail": "Enter a valid email",
+  "authPasswordRequired": "Enter your password",
+  "authPasswordTooShort": "Password must be at least 8 characters",
+  "authPasswordNeedsUpper": "Add at least one uppercase letter",
+  "authPasswordNeedsLower": "Add at least one lowercase letter",
+  "authConfirmRequired": "Confirm your password",
+  "authPasswordsMismatch": "Passwords don't match",
+  "noAddressesFound": "No addresses found",
+  "estDeliveryDays": "Est. delivery: {days} days",
+  "@estDeliveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "estDeliveryOneDay": "Est. delivery: 1 day"
 }

@@ -45,10 +45,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         title: Text(
           discoverText,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.primary,
-          ),
+          style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: colorScheme.primary),
         ),
         centerTitle: false,
       ),
@@ -69,10 +66,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
                   fillColor: theme.cardColor,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   contentPadding: const EdgeInsets.symmetric(vertical: 0),
                 ),
               ),
@@ -83,11 +77,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               height: 40,
               child: categoriesAsync.when(
                 loading: () => const Center(
-                  child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2)
-                  ),
+                  child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
                 ),
                 error: (err, stack) => const SizedBox.shrink(), // Hides silently if broken
                 data: (backendCategories) {
@@ -124,9 +114,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
-                          ),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                         ),
                       );
                     },
@@ -138,56 +126,69 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
             // 3. Products Grid / Empty States Layout
             Expanded(
-              child: catalogAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (err, stack) => Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.wifi_off, size: 60, color: colorScheme.secondary),
-                      const SizedBox(height: 16),
-                      Text('Error loading catalog', style: theme.textTheme.titleLarge),
-                      TextButton(
-                        onPressed: () {
-                          ref.invalidate(productsCatalogProvider);
-                          ref.invalidate(categoriesProvider);
-                        },
-                        child: const Text('Retry'),
-                      )
-                    ],
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  ref.invalidate(productsCatalogProvider);
+                  ref.invalidate(categoriesProvider);
+                  // Awaited so the spinner stays up until the catalogue is
+                  // actually back, rather than snapping away immediately.
+                  await ref.read(productsCatalogProvider.future);
+                },
+                child: catalogAsync.when(
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (err, stack) => Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.wifi_off, size: 60, color: colorScheme.secondary),
+                        const SizedBox(height: 16),
+                        Text(l10n?.catalogLoadFailed ?? 'Error loading catalog', style: theme.textTheme.titleLarge),
+                        TextButton(
+                          onPressed: () {
+                            ref.invalidate(productsCatalogProvider);
+                            ref.invalidate(categoriesProvider);
+                          },
+                          child: Text(l10n?.retry ?? 'Retry'),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                data: (products) {
-                  // Cast dynamic models safely to maps to extract category data easily
-                  final liveProductsMaps = products.map((p) {
-                    try {
-                      return (p as dynamic).toMap();
-                    } catch (_) {
-                      return {'name': 'Unknown', 'category': 'General'};
-                    }
-                  }).toList();
+                  data: (products) {
+                    // Cast dynamic models safely to maps to extract category data easily
+                    final liveProductsMaps = products.map((p) {
+                      try {
+                        return (p as dynamic).toMap();
+                      } catch (_) {
+                        return {'name': 'Unknown', 'category': 'General'};
+                      }
+                    }).toList();
 
-                  final filteredProducts = liveProductsMaps.where((product) {
-                    final category = (product['category']?.toString() ?? 'General');
+                    final filteredProducts = liveProductsMaps.where((product) {
+                      final category = (product['category']?.toString() ?? 'General');
 
-                    final isCategoryMatch = selectedCategoryName == 'All' ||
-                        category.toLowerCase() == selectedCategoryName.toLowerCase();
+                      final isCategoryMatch =
+                          selectedCategoryName == 'All' || category.toLowerCase() == selectedCategoryName.toLowerCase();
 
-                    final isSearchMatch = searchQuery.isEmpty ||
-                        (product['name'] ?? '').toString().toLowerCase().contains(searchQuery.toLowerCase());
+                      final isSearchMatch =
+                          searchQuery.isEmpty ||
+                          (product['name'] ?? '').toString().toLowerCase().contains(searchQuery.toLowerCase());
 
-                    return isCategoryMatch && isSearchMatch;
-                  }).toList();
+                      return isCategoryMatch && isSearchMatch;
+                    }).toList();
 
-                  if (filteredProducts.isEmpty) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                    if (filteredProducts.isEmpty) {
+                      // A ListView rather than a Center so the empty state can
+                      // still be pulled down — that's exactly when a shopper
+                      // wants to retry.
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
                         children: [
+                          const SizedBox(height: 80),
                           Icon(Icons.search_off, size: 80, color: colorScheme.secondary),
                           const SizedBox(height: 16),
                           Text(
                             noProductsFoundText,
+                            textAlign: TextAlign.center,
                             style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 8),
@@ -197,25 +198,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             textAlign: TextAlign.center,
                           ),
                         ],
-                      ),
-                    );
-                  }
+                      );
+                    }
 
-                  return GridView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.7,
-                      crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
-                    ),
-                    itemCount: filteredProducts.length,
-                    itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
-                      return _buildProductCard(product, theme, colorScheme, addedToCartText);
-                    },
-                  );
-                },
+                    return GridView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        childAspectRatio: 0.7,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                      ),
+                      itemCount: filteredProducts.length,
+                      itemBuilder: (context, index) {
+                        final product = filteredProducts[index];
+                        return _buildProductCard(product, theme, colorScheme, addedToCartText);
+                      },
+                    );
+                  },
+                ),
               ),
             ),
           ],
@@ -225,7 +227,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   // Extracted widget for the Product Card
-  Widget _buildProductCard(Map<String, dynamic> product, ThemeData theme, ColorScheme colorScheme, String addedToCartText) {
+  Widget _buildProductCard(
+    Map<String, dynamic> product,
+    ThemeData theme,
+    ColorScheme colorScheme,
+    String addedToCartText,
+  ) {
     final String productName = product['name']?.toString() ?? 'Unnamed Product';
     final String productId = product['id']?.toString() ?? '';
 
@@ -245,13 +252,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         decoration: BoxDecoration(
           color: theme.cardColor,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 5),
-            ),
-          ],
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 5))],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -267,21 +268,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     width: double.infinity,
                     child: product['imageUrl'] != null && product['imageUrl'].toString().isNotEmpty
                         ? ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-                      child: Image.network(
-                        product['imageUrl'].toString(),
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Icon(Icons.shopping_bag_outlined, size: 50, color: colorScheme.secondary),
-                      ),
-                    )
-                        : Center(
-                      child: Icon(
-                        Icons.shopping_bag_outlined,
-                        size: 50,
-                        color: colorScheme.secondary,
-                      ),
-                    ),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                            child: Image.network(
+                              product['imageUrl'].toString(),
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Icon(Icons.shopping_bag_outlined, size: 50, color: colorScheme.secondary),
+                            ),
+                          )
+                        : Center(child: Icon(Icons.shopping_bag_outlined, size: 50, color: colorScheme.secondary)),
                   ),
                   PositionedDirectional(
                     top: 8,
@@ -302,14 +297,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               color: isFav ? Colors.redAccent : colorScheme.primary,
                             ),
                             onPressed: () {
-                              ref.read(favoritesProvider.notifier).toggleFavorite(
-                                FavoriteItem(
-                                  id: productId,
-                                  name: productName,
-                                  price: productPrice,
-                                  rating: productRating,
-                                ),
-                              );
+                              ref
+                                  .read(favoritesProvider.notifier)
+                                  .toggleFavorite(
+                                    FavoriteItem(
+                                      id: productId,
+                                      name: productName,
+                                      price: productPrice,
+                                      rating: productRating,
+                                    ),
+                                  );
                             },
                           );
                         },
@@ -326,9 +323,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 children: [
                   Text(
                     productName,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -349,13 +344,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             icon: Icon(Icons.add_shopping_cart, size: 20, color: colorScheme.primary),
                             onPressed: () async {
                               // 1. Call the updated addToCart and wait for result strings
-                              final errorMessage = await ref.read(cartProvider.notifier).addToCart(
-                                CartItem(
-                                  id: productId,
-                                  name: productName,
-                                  price: productPrice,
-                                ),
-                              );
+                              final errorMessage = await ref
+                                  .read(cartProvider.notifier)
+                                  .addToCart(CartItem(id: productId, name: productName, price: productPrice));
 
                               // 2. Safely verify context context hasn't unmounted before displaying overlays
                               if (!context.mounted) return;

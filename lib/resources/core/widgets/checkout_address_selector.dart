@@ -6,12 +6,14 @@ import 'package:go_router/go_router.dart';
 // Import your EXISTING address models and providers
 import '../../core/api/models/address_model.dart';
 import '../../core/providers/addresses_provider.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CheckoutAddressSelector extends ConsumerWidget {
   const CheckoutAddressSelector({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
@@ -26,7 +28,7 @@ class CheckoutAddressSelector extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Delivery Address',
+              l10n?.deliveryAddress ?? 'Delivery Address',
               style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             TextButton.icon(
@@ -35,7 +37,7 @@ class CheckoutAddressSelector extends ConsumerWidget {
                 context.push('/checkout/shipping-addresses');
               },
               icon: const Icon(Icons.edit_location_alt_outlined, size: 16),
-              label: const Text('Manage', style: TextStyle(fontSize: 13)),
+              label: Text(l10n?.manage ?? 'Manage', style: TextStyle(fontSize: 13)),
             ),
           ],
         ),
@@ -43,7 +45,7 @@ class CheckoutAddressSelector extends ConsumerWidget {
 
         addressesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stack) => Text('Error loading addresses: $error'),
+          error: (error, stack) => Text(l10n?.addressesLoadFailed(error.toString()) ?? 'Error: $error'),
           data: (addresses) {
             if (addresses.isEmpty) {
               return Container(
@@ -56,15 +58,15 @@ class CheckoutAddressSelector extends ConsumerWidget {
                 ),
                 child: Column(
                   children: [
-                    const Text(
-                      'No addresses found',
+                    Text(
+                      l10n?.noAddressesFound ?? 'No addresses found',
                       style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange),
                     ),
                     const SizedBox(height: 8),
                     ElevatedButton(
                       // FIXED: Changed from /profile/shipping-addresses to /checkout/shipping-addresses
                       onPressed: () => context.push('/checkout/shipping-addresses'),
-                      child: const Text('Add New Address'),
+                      child: Text(l10n?.addressAddNew ?? 'Add New Address'),
                     )
                   ],
                 ),

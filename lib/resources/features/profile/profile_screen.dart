@@ -175,7 +175,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   padding: EdgeInsets.all(16.0),
                   child: Center(child: CircularProgressIndicator()),
                 ),
-                error: (err, stack) => Text('Failed to load profile.', style: TextStyle(color: colorScheme.error)),
+                error: (err, stack) => Text(l10n?.profileLoadFailed ?? 'Failed to load profile.', style: TextStyle(color: colorScheme.error)),
               ),
             ),
             const SizedBox(height: 24),
